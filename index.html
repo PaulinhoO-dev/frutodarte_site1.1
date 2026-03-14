@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruto d'arte</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <img src="logo.jpeg" alt="Fruto d'arte logo" class="logo">
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('cadastro1')">Cadastro</button>
+<button onclick="showPage('produtos')">Produtos</button>
+<button onclick="showPage('carrinho')">Carrinho</button>
+<button onclick="showPage('pagamento')">Pagamento</button>
+<button onclick="openCustomerCenter()">Central do Cliente</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="page active">
+<h2>Fruto d'arte</h2>
+<p>Compre com segurança via Pix, cartão ou boleto.</p>
+</div>
+
+<div id="cadastro1" class="page">
+<h2>Criar Conta</h2>
+<input id="nome" placeholder="Nome">
+<input id="email" placeholder="Email">
+<input id="senha" type="password" placeholder="Senha">
+<input id="data" placeholder="Data de Nascimento">
+<input id="endereco" placeholder="Endereço">
+<input id="numero" placeholder="Número da residência">
+<input id="cep" placeholder="CEP">
+<input id="cidade" placeholder="Cidade">
+<button class="btn-secondary btn" onclick="finishCadastro()">Finalizar Cadastro</button>
+</div>
+
+<div id="produtos" class="page">
+<h2>Produtos</h2>
+
+<div class="products-grid">
+
+<div class="product" onclick="registerInterest('Produto 1')">
+<h3>Bolsa G1</h3>
+<p>R$ 49.90</p>
+<button class="btn" onclick="addToCart('Produto 1',49.90)">Adicionar</button>
+</div>
+
+<div class="product" onclick="registerInterest('Produto 2')">
+<h3>Produto 2</h3>
+<p>R$ 79.90</p>
+<button class="btn" onclick="addToCart('Produto 2',79.90)">Adicionar</button>
+</div>
+
+</div>
+</div>
+
+<div id="carrinho" class="page">
+<h2>Seu Carrinho</h2>
+
+<div id="cartItems"></div>
+
+<div class="cart-total">
+Total: R$ <span id="cartTotal">0.00</span>
+</div>
+
+<button class="btn-danger btn" onclick="clearCart()">Limpar Carrinho</button>
+</div>
+
+<div id="pagamento" class="page">
+
+<h2>Pagamento</h2>
+
+<p>Total: R$ <strong id="paymentTotal">0.00</strong></p>
+
+<select>
+<option>Pix</option>
+<option>Cartão de Débito</option>
+<option>Cartão de Crédito</option>
+<option>Boleto</option>
+</select>
+
+<button class="btn-secondary btn" onclick="finalizarCompra()">
+Finalizar Compra
+</button>
+
+</div>
+
+<div id="cliente" class="page">
+
+<h2>Central do Cliente</h2>
+
+<h3>Compras realizadas</h3>
+<ul id="listaCompras"></ul>
+
+<h3>Interesses</h3>
+<ul id="listaInteresses"></ul>
+
+</div>
+
+</div>
+
+<a class="whatsapp-float" href="https://wa.me/5599999999999" target="_blank">💬</a>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
